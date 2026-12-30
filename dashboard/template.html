@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT Help-Desk SLA Dashboard</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#1f2a44;--mute:#7a869a;--line:#e8ecf3;--blue:#2f6fed;--red:#e5484d;--green:#2aa876;--amber:#f0a020;--sh:0 1px 2px rgba(31,42,68,.05),0 6px 18px rgba(31,42,68,.05)}
+[data-theme=dark]{--bg:#0e131d;--card:#171f2e;--ink:#e8edf7;--mute:#93a1b9;--line:#263146;--sh:0 1px 2px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 18px 40px}
+.top{background:linear-gradient(120deg,#2f6fed,#6d5ae6);color:#fff;border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;box-shadow:var(--sh)}
+.top h1{margin:0;font-size:23px}.top p{margin:3px 0 0;opacity:.85}
+.top button{background:#ffffff26;color:#fff;border-color:#ffffff40}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.tab{border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bar-f{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--sh)}
+label{font-size:10.5px;color:var(--mute);display:block;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+select,button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--blue)}
+#chips{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}.chip{background:#2f6fed18;color:var(--blue);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+.kpi span{color:var(--mute);font-size:12px}.kpi b{display:block;font-size:26px;margin:2px 0}.kpi small{color:var(--mute);font-size:11.5px}
+.kpi .pill{color:#fff}.pill{display:inline-block;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}.full{grid-column:1/-1}
+h3{margin:0 0 10px;font-size:14px}h3 em{font-style:normal;color:var(--mute);font-weight:400;font-size:12px}
+.pane{display:none}.pane.on{display:block}
+.bar{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;margin:6px 0;cursor:pointer;font-size:13px}
+.bar.sel .lbl{font-weight:700;color:var(--blue)}.track{background:var(--line);border-radius:6px;height:14px;overflow:hidden}.track i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.bar .v{text-align:right;color:var(--mute)}svg text{fill:var(--mute);font-size:10px}
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;font-size:10px;color:var(--mute)}.heat div{height:18px;border-radius:3px}.heat .h{height:auto;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500;font-size:11px;text-transform:uppercase;cursor:pointer}
+.mx{display:grid;grid-template-columns:120px repeat(4,1fr);gap:4px;font-size:12px}.mx div{padding:9px 4px;text-align:center;border-radius:7px}.mx .h{color:var(--mute);padding:4px}.mx .r{text-align:left;color:var(--ink)}.mx .c{cursor:pointer;color:#fff;font-weight:600}
+.take{border-left:4px solid var(--amber)}.take li{margin:5px 0}.foot{color:var(--mute);font-size:12px;margin-top:16px}
+
+#intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;color:#fff;
+background:radial-gradient(900px 500px at 15% 10%,#6d5ae6aa,transparent),radial-gradient(800px 500px at 90% 90%,#2f6fedcc,transparent),#0d1530;transition:opacity .5s,visibility .5s}
+#intro.gone{opacity:0;visibility:hidden}
+.hero{max-width:860px;width:100%;text-align:center}
+.badge{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#ffffff14}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:18px 0 10px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,#8fb4ff,#c3b5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero>p{max-width:600px;margin:0 auto 26px;opacity:.82;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stats div{background:#ffffff12;border:1px solid #ffffff2a;border-radius:16px;padding:16px 10px;backdrop-filter:blur(6px)}
+.stats b{display:block;font-size:30px}.stats small{opacity:.75;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:26px;font-size:13px}
+.flow span{background:#ffffff1c;border-radius:10px;padding:7px 12px}.flow i{opacity:.5;font-style:normal}
+#go{background:#fff;color:#1f2a44;border:0;font-weight:700;font-size:16px;padding:14px 32px;border-radius:999px;box-shadow:0 10px 30px #0006;animation:pulse 2.2s infinite}
+#go:hover{transform:translateY(-2px)}
+@keyframes pulse{50%{box-shadow:0 10px 40px #8fb4ffaa}}
+.hero em{display:block;margin-top:14px;font-size:12px;opacity:.6;font-style:normal}
+</style></head><body><div id="intro"><div class="hero">
+<span class="badge">Project 27 &middot; Data Analyst Portfolio</span>
+<h1>Where is the help-desk <span>missing its promises?</span></h1>
+<p>A year of IT support tickets, cleaned in Python, modelled in Oracle SQL and explored in an interactive SLA dashboard.</p>
+<div class="stats"><div><b id="s1">0</b><small>tickets analysed</small></div><div><b id="s2">0%</b><small>miss their SLA</small></div><div><b id="s3">0 h</b><small>avg resolution time</small></div><div><b id="s4">0</b><small>open tickets past SLA</small></div></div>
+<div class="flow"><span>&#128013; Python cleaning</span><i>&rarr;</i><span>&#128451; Oracle SQL star schema</span><i>&rarr;</i><span>&#128202; Power BI / dashboard</span></div>
+<button id="go">Open the dashboard &rarr;</button><em>Press Enter or click &middot; data is synthetic, built for learning</em>
+</div></div>
+<div class="wrap">
+<div class="top"><div><h1>IT Help-Desk &middot; SLA Performance</h1><p>Project 27 &mdash; 5,200 tickets, Jan&ndash;Dec 2025 &middot; click any bar, cell or agent to filter</p></div>
+<div style="display:flex;gap:8px"><button id="csv">&#11015; Export CSV</button><button id="theme">Theme</button></div></div>
+<div class="tabs" id="tabs"><div class="tab on" data-t="ov">Overview</div><div class="tab" data-t="dd">Deep dive</div><div class="tab" data-t="ag">Agents</div><div class="tab" data-t="bk">Backlog</div><div class="tab" data-t="dq">Data quality</div></div>
+<div class="bar-f">
+<div><label>Priority</label><select id="fP"></select></div><div><label>Category</label><select id="fC"></select></div>
+<div><label>Agent</label><select id="fA"></select></div><div><label>Channel</label><select id="fH"></select></div>
+<div><label>Department</label><select id="fD"></select></div>
+<div><label>Quarter</label><select id="fQ"><option value="">All</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label>Created on</label><select id="fW"><option value="">Any day</option><option value="0">Weekday</option><option value="1">Weekend</option></select></div>
+<button id="reset">Reset all</button></div>
+<div id="chips"></div><section class="kpis" id="kpis"></section>
+
+<div class="pane on" id="ov"><div class="grid">
+<div class="card take full"><h3>&#10024; Key takeaways <em>rewritten live for the current filter</em></h3><ul id="take" style="margin:0;padding-left:18px"></ul></div>
+<div class="card full"><h3>Monthly tickets <em>bars = volume &middot; red line = SLA breach % &middot; green dashes = 20% goal</em></h3><svg id="trend" viewBox="0 0 1100 200" width="100%"></svg></div>
+<div class="card"><h3>SLA breach % by priority</h3><div id="byP"></div></div>
+<div class="card"><h3>SLA breach % by category</h3><div id="byC"></div></div>
+<div class="card"><h3>When tickets arrive <em>weekday &times; hour</em></h3><div class="heat" id="heat"></div></div></div></div>
+
+<div class="pane" id="dd"><div class="grid">
+<div class="card full"><h3>Where it hurts <em>breach % for every category &times; priority (click a cell)</em></h3><div class="mx" id="mx"></div></div>
+<div class="card"><h3>How long tickets take <em>resolution-time spread</em></h3><div id="hist"></div></div>
+<div class="card"><h3>Breach % by channel</h3><div id="byH"></div></div>
+<div class="card"><h3>Breach % by department</h3><div id="byD"></div></div>
+<div class="card"><h3>Satisfaction by priority <em>avg CSAT / 5</em></h3><div id="csat"></div></div></div></div>
+
+<div class="pane" id="ag"><div class="card"><h3>Agent scorecard <em>click a header to sort, a name to filter</em></h3><table id="agents"></table></div></div>
+
+<div class="pane" id="bk"><div class="grid"><div class="card"><h3>Open tickets by priority <em>red = already past SLA</em></h3><div id="bkP"></div></div>
+<div class="card"><h3>What to do</h3><p id="bkTxt" style="margin:0"></p></div></div></div>
+
+<div class="pane" id="dq"><div class="card"><h3>What we fixed in the raw export <em>rows affected per rule</em></h3><div id="dqb"></div></div></div>
+<p class="foot">Method: resolution hours = closed &minus; created (calendar hours). SLA: Critical 4h, High 8h, Medium 24h, Low 72h. Tickets with no/invalid close time count in volume but are excluded from time and SLA figures. Data is synthetic (see README).</p></div>
+<script>
+const D=__DATA__,$=id=>document.getElementById(id),M="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const IX={P:3,C:4,A:5,H:12,D:13},NM={P:D.P,C:D.C,A:D.A,H:D.H,D:D.DP},LB={P:"Priority",C:"Category",A:"Agent",H:"Channel",D:"Dept"};
+const st={P:"",C:"",A:"",H:"",D:"",Q:"",W:""};
+const fill=(id,l)=>$(id).innerHTML='<option value="">All</option>'+l.map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+fill("fP",D.P);fill("fC",D.C);fill("fA",D.A);fill("fH",D.H);fill("fD",D.DP);
+const pick=(skip)=>D.rows.filter(r=>Object.keys(IX).every(k=>k===skip||st[k]===""||r[IX[k]]==st[k])&&(st.Q===""||Math.ceil(r[0]/3)==st.Q)&&(st.W===""||(r[1]>=5?1:0)==st.W));
+const timed=rs=>rs.filter(r=>r[6]!==null),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,pct=a=>100*avg(a);
+const col=x=>x>40?"var(--red)":x>30?"var(--amber)":"var(--blue)",f1=x=>x.toFixed(1);
+function kpis(rs){const t=timed(rs),cs=rs.filter(r=>r[9]!==null),op=rs.filter(r=>r[10]),b=pct(t.map(r=>r[7]));
+const tag=b<=20?["On target","var(--green)"]:b<=30?["Watch","var(--amber)"]:["Off target","var(--red)"];
+const k=[["Tickets",rs.length.toLocaleString(),`${t.length.toLocaleString()} with valid timing`],["Avg resolution",f1(avg(t.map(r=>r[6])))+" h","median "+f1(med(t.map(r=>r[6])))+" h"],
+["SLA breach",f1(b)+"%",`<span class="pill" style="background:${tag[1]}">${tag[0]}</span> goal &le; 20%`],["Reopen rate",f1(pct(rs.map(r=>r[8])))+"%","tickets reopened"],
+["CSAT",avg(cs.map(r=>r[9])).toFixed(2)+" / 5",cs.length.toLocaleString()+" responses"],["Open &amp; past SLA",op.filter(r=>r[11]===1).length,`of ${op.length} open`]];
+$("kpis").innerHTML=k.map(x=>`<div class="card kpi"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}
+function med(a){if(!a.length)return 0;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function bars(id,k,rs0,fmt){const ix=IX[k],names=NM[k],rs=timed(rs0);
+const v=names.map((n,i)=>{const g=rs.filter(r=>r[ix]===i);return[n,fmt?avg(g.map(r=>r[9]).filter(x=>x!==null)):pct(g.map(r=>r[7])),g.length]}).filter(x=>x[2]);
+const mx=fmt?5:Math.max(...v.map(x=>x[1]),1);
+$(id).innerHTML=v.map(x=>{const i=names.indexOf(x[0]);return`<div class="bar ${st[k]!==""&&st[k]==i?"sel":""}" data-k="${k}" data-i="${i}"><span class="lbl">${x[0]}</span><span class="track"><i style="width:${x[1]/mx*100}%;background:${fmt?"var(--green)":col(x[1])}"></i></span><span class="v">${fmt?x[1].toFixed(2):f1(x[1])+"%"}</span></div>`}).join("")}
+function trend(rs){const v=M.map((_,m)=>{const g=rs.filter(r=>r[0]===m+1);return[g.length,pct(timed(g).map(r=>r[7]))]});
+const mx=Math.max(...v.map(x=>x[0]),1),bw=1100/12,y=p=>150-Math.min(p,60)/60*130;let s="";
+v.forEach((x,i)=>{const h=x[0]/mx*125;s+=`<rect x="${i*bw+16}" y="${150-h}" width="${bw-32}" height="${h}" rx="5" fill="var(--blue)" opacity=".85"><title>${M[i]}: ${x[0]} tickets, ${f1(x[1])}% breach</title></rect><text x="${i*bw+bw/2}" y="168" text-anchor="middle">${M[i]}</text><text x="${i*bw+bw/2}" y="${144-h}" text-anchor="middle">${x[0]}</text>`});
+s+=`<line x1="0" x2="1100" y1="${y(20)}" y2="${y(20)}" stroke="var(--green)" stroke-dasharray="5 4"/><polyline points="${v.map((x,i)=>`${i*bw+bw/2},${y(x[1])}`).join(" ")}" fill="none" stroke="var(--red)" stroke-width="2.4"/>`+v.map((x,i)=>`<circle cx="${i*bw+bw/2}" cy="${y(x[1])}" r="3.5" fill="var(--red)"/>`).join("");
+$("trend").innerHTML=s}
+function heat(rs){const g=Array.from({length:7},()=>Array(24).fill(0));rs.forEach(r=>g[r[1]][r[2]]++);const mx=Math.max(...g.flat(),1);
+let h='<div></div>'+[...Array(24).keys()].map(i=>`<div class="h">${i%3?"":i}</div>`).join("");
+g.forEach((row,d)=>{h+=`<div class="h" style="text-align:left;padding-top:3px">${DAYS[d]}</div>`+row.map((n,i)=>`<div title="${DAYS[d]} ${i}:00 - ${n} tickets" style="background:var(--blue);opacity:${.08+.92*n/mx}"></div>`).join("")});$("heat").innerHTML=h}
+function matrix(){const rs=timed(pick("P")).filter(r=>st.C===""||r[4]==st.C);const all=timed(D.rows.filter(r=>(st.Q===""||Math.ceil(r[0]/3)==st.Q)&&(st.W===""||(r[1]>=5?1:0)==st.W)));
+let h='<div class="h"></div>'+D.P.map(p=>`<div class="h">${p}</div>`).join("");
+D.C.forEach((c,ci)=>{h+=`<div class="r">${c}</div>`;D.P.forEach((_,pi)=>{const g=all.filter(r=>r[4]===ci&&r[3]===pi),b=pct(g.map(r=>r[7]));
+h+=g.length<8?`<div style="background:var(--line);color:var(--mute)">&ndash;</div>`:`<div class="c" data-c="${ci}" data-p="${pi}" title="${g.length} tickets" style="background:${b>45?"var(--red)":b>30?"var(--amber)":"var(--blue)"}">${Math.round(b)}%</div>`})});
+$("mx").innerHTML=h;$("mx").querySelectorAll(".c").forEach(e=>e.onclick=()=>{st.C=e.dataset.c;st.P=e.dataset.p;sync()})}
+function hist(rs){const B=[["< 1 h",0,1],["1-4 h",1,4],["4-8 h",4,8],["8-24 h",8,24],["1-3 days",24,72],["3-7 days",72,168],["> 7 days",168,1e9]],t=timed(rs),mx=Math.max(...B.map(b=>t.filter(r=>r[6]>=b[1]&&r[6]<b[2]).length),1);
+$("hist").innerHTML=B.map(b=>{const n=t.filter(r=>r[6]>=b[1]&&r[6]<b[2]).length;return`<div class="bar" style="cursor:default"><span class="lbl">${b[0]}</span><span class="track"><i style="width:${n/mx*100}%;background:var(--blue)"></i></span><span class="v">${n}</span></div>`}).join("")}
+let sortK=3,sortD=1;
+function agents(rs){const t=timed(rs),tot=t.filter(r=>r[7]===1).length||1;
+const v=D.A.map((n,i)=>{const g=t.filter(r=>r[5]===i);return[n,g.length,avg(g.map(r=>r[6])),pct(g.map(r=>r[7])),100*g.filter(r=>r[7]===1).length/tot,avg(g.map(r=>r[9]).filter(x=>x!==null))]}).filter(x=>x[1]).sort((a,b)=>(a[sortK]-b[sortK])*sortD);
+const H=["Agent","Tickets","Avg h","Breach %","Share of all breaches","CSAT"];
+$("agents").innerHTML="<tr>"+H.map((h,i)=>`<th data-s="${i}">${h}</th>`).join("")+"</tr>"+v.map(x=>`<tr><td><a data-a="${D.A.indexOf(x[0])}" style="cursor:pointer;color:var(--blue)">${x[0]}</a></td><td>${x[1]}</td><td>${f1(x[2])}</td><td style="color:${x[3]>40?"var(--red)":"inherit"};font-weight:${x[3]>40?700:400}">${f1(x[3])}%</td><td>${f1(x[4])}%</td><td>${x[5].toFixed(2)}</td></tr>`).join("");
+$("agents").querySelectorAll("th").forEach(e=>e.onclick=()=>{const s=+e.dataset.s;if(!s)return;sortD=sortK===s?-sortD:1;sortK=s;agents(rs)});
+$("agents").querySelectorAll("a").forEach(e=>e.onclick=()=>{st.A=e.dataset.a;sync()})}
+function backlog(rs){const op=rs.filter(r=>r[10]);$("bkP").innerHTML=D.P.map((p,i)=>{const g=op.filter(r=>r[3]===i),b=g.filter(r=>r[11]===1).length;
+return`<div class="bar" style="cursor:default"><span class="lbl">${p}</span><span class="track" style="display:flex"><i style="width:${b*8}px;background:var(--red)"></i><i style="width:${(g.length-b)*8}px;background:var(--blue)"></i></span><span class="v">${b}/${g.length}</span></div>`}).join("");
+const late=op.filter(r=>r[11]===1).length;$("bkTxt").innerHTML=`<b>${late}</b> of <b>${op.length}</b> open tickets are already past their SLA. Start with the Critical and High ones: chase owners today, and escalate anything Critical that reaches 75% of its window.`}
+function dq(){const mx=Math.max(...D.dq.slice(1,10).map(x=>x[2]));$("dqb").innerHTML=D.dq.slice(1,10).map(x=>`<div class="bar" style="grid-template-columns:70px 1fr 52px;cursor:default" title="${x[1]}"><span class="lbl">${x[0]}</span><span class="track"><i style="width:${x[2]/mx*100}%;background:var(--amber)"></i></span><span class="v">${x[2]}</span></div><div style="color:var(--mute);font-size:12px;margin:-3px 0 6px 78px">${x[1]}</div>`).join("")}
+function take(rs){const t=timed(rs),L=[];const grp=(ix,n)=>n.map((nm,i)=>{const g=t.filter(r=>r[ix]===i);return[nm,g.length,pct(g.map(r=>r[7]))]}).filter(x=>x[1]>=30).sort((a,b)=>b[2]-a[2]);
+if(t.length<30)return $("take").innerHTML="<li>Too few timed tickets in this selection to say anything reliable.</li>";
+const o=pct(t.map(r=>r[7]));L.push(`Overall <b>${f1(o)}%</b> of tickets miss SLA across ${t.length.toLocaleString()} timed tickets (goal &le; 20%).`);
+const c=grp(4,D.C);if(st.C===""&&c.length>1)L.push(`<b>${c[0][0]}</b> is the weakest category at ${f1(c[0][2])}%; <b>${c.at(-1)[0]}</b> is the strongest at ${f1(c.at(-1)[2])}%.`);
+const a=grp(5,D.A);if(st.A===""&&a.length>1)L.push(`<b>${a[0][0]}</b> has the highest agent breach rate (${f1(a[0][2])}%) vs a team best of ${f1(a.at(-1)[2])}%.`);
+if(st.W===""){const w=t.filter(r=>r[1]>=5),d=t.filter(r=>r[1]<5);if(w.length>20)L.push(`Weekend tickets breach <b>${f1(pct(w.map(r=>r[7])))}%</b> vs ${f1(pct(d.map(r=>r[7])))}% on weekdays.`)}
+const op=rs.filter(r=>r[10]&&r[11]===1).length;if(op)L.push(`<b>${op}</b> open tickets are already past SLA.`);
+$("take").innerHTML=L.map(x=>`<li>${x}</li>`).join("")}
+function chips(){$("chips").innerHTML=Object.keys(IX).filter(k=>st[k]!=="").map(k=>`<span class="chip" data-k="${k}">${LB[k]}: ${NM[k][st[k]]} &times;</span>`).join("");
+$("chips").querySelectorAll(".chip").forEach(e=>e.onclick=()=>{st[e.dataset.k]="";sync()})}
+function sync(){Object.keys(IX).forEach(k=>$("f"+k).value=st[k]);$("fQ").value=st.Q;$("fW").value=st.W;chips();
+const rs=pick();kpis(rs);take(rs);trend(rs);bars("byP","P",pick("P"));bars("byC","C",pick("C"));bars("byH","H",pick("H"));bars("byD","D",pick("D"));
+heat(rs);matrix();hist(rs);agents(pick("A"));backlog(rs);
+const cs=D.P.map((_,i)=>{const g=timed(pick("P")).filter(r=>r[3]===i);return g}); $("csat").innerHTML=D.P.map((p,i)=>{const v=avg(cs[i].map(r=>r[9]).filter(x=>x!==null));return`<div class="bar" style="cursor:default"><span class="lbl">${p}</span><span class="track"><i style="width:${v/5*100}%;background:var(--green)"></i></span><span class="v">${v.toFixed(2)}</span></div>`}).join("");
+document.querySelectorAll(".bar[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;st[k]=st[k]==b.dataset.i?"":b.dataset.i;sync()})}
+Object.keys(IX).forEach(k=>$("f"+k).onchange=e=>{st[k]=e.target.value;sync()});
+[["fQ","Q"],["fW","W"]].forEach(([id,k])=>$(id).onchange=e=>{st[k]=e.target.value;sync()});
+$("reset").onclick=()=>{Object.keys(st).forEach(k=>st[k]="");sync()};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab,.pane").forEach(e=>e.classList.remove("on"));t.classList.add("on");$(t.dataset.t).classList.add("on")});
+$("theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"};
+if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark";
+$("csv").onclick=()=>{const rs=timed(pick()),L=["priority,tickets,avg_resolution_hrs,sla_breach_pct"];D.P.forEach((p,i)=>{const g=rs.filter(r=>r[3]===i);L.push([p,g.length,f1(avg(g.map(r=>r[6]))),f1(pct(g.map(r=>r[7])))].join(","))});
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/csv"}));a.download="sla_summary_filtered.csv";a.click()};
+
+(function(){const t=timed(D.rows),op=D.rows.filter(r=>r[10]&&r[11]===1).length,
+T=[[ "s1",D.rows.length,0,""],["s2",pct(t.map(r=>r[7])),1,"%"],["s3",avg(t.map(r=>r[6])),1," h"],["s4",op,0,""]],t0=performance.now();
+const run=n=>{const k=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-k,3);T.forEach(x=>$(x[0]).textContent=(x[1]*e).toLocaleString(undefined,{minimumFractionDigits:x[2],maximumFractionDigits:x[2]})+x[3]);if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run);
+const close=()=>{$("intro").classList.add("gone");document.removeEventListener("keydown",key)},key=e=>{if(e.key==="Enter"||e.key==="Escape")close()};
+$("go").onclick=close;document.addEventListener("keydown",key);if(location.hash==="#dash")$("intro").classList.add("gone")})();
+dq();sync();
+</script></body></html>
