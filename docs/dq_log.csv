@@ -1,0 +1,13 @@
+rule,issue,rows_affected,action
+R0,Raw rows loaded,5265,-
+R1,Duplicate ticket_id rows,65,"Dropped, first occurrence kept"
+R2,Dates in dd-mm-yyyy hh:mm instead of ISO,150,Parsed with explicit formats (no guessing)
+R3a,"Non-standard priority labels (P1, HIGH, Med...)",260,Mapped to Critical/High/Medium/Low
+R3b,Misspelt / variant category labels,90,Mapped to standard category
+R3c,Missing category,55,Set to 'Uncategorised' (kept in volume counts)
+R3d,Missing agent_name,70,Back-filled from agent_id lookup
+R4a,Closed/Reopened ticket with no close time,44,Kept for volume; excluded from resolution & SLA metrics
+R4b,Close time earlier than created time,29,Kept for volume; excluded from resolution & SLA metrics (not guessed)
+R5,Tickets still open at snapshot (2026-01-01),48,Tracked as backlog; SLA judged on age
+R6,Clean rows written,5200,-
+R7,Rows usable for resolution-time KPIs,5079,-
