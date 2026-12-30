@@ -1,0 +1,36 @@
+// =====================================================================
+// Power BI measures - Project 27 IT Help-Desk
+// Tables expected in the model: fact_tickets, dim_date, dim_priority, dim_category, dim_agent
+// =====================================================================
+
+Total Tickets      = COUNTROWS ( fact_tickets )
+
+Timed Tickets      = CALCULATE ( COUNTROWS ( fact_tickets ), NOT ISBLANK ( fact_tickets[resolution_hrs] ) )
+
+Avg Resolution Hrs = AVERAGE ( fact_tickets[resolution_hrs] )
+
+Median Resolution Hrs = MEDIAN ( fact_tickets[resolution_hrs] )
+
+SLA Breached Tickets = CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[sla_breached] = 1 )
+
+SLA Breach % = DIVIDE ( [SLA Breached Tickets], [Timed Tickets] )
+
+SLA Met % = 1 - [SLA Breach %]
+
+Reopen % = DIVIDE ( SUM ( fact_tickets[is_reopened] ), [Total Tickets] )
+
+Avg CSAT = AVERAGE ( fact_tickets[csat] )
+
+Open Tickets = CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[status] IN { "Open", "In Progress" } )
+
+Open Past SLA = CALCULATE ( COUNTROWS ( fact_tickets ), fact_tickets[open_breached] = 1 )
+
+Untimed Tickets (DQ) = CALCULATE ( COUNTROWS ( fact_tickets ), NOT ISBLANK ( fact_tickets[time_issue] ), fact_tickets[time_issue] <> "" )
+
+// Month-over-month volume change
+Tickets MoM % =
+VAR prev = CALCULATE ( [Total Tickets], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN DIVIDE ( [Total Tickets] - prev, prev )
+
+// Colour rule for conditional formatting (use "Field value" formatting)
+Breach Colour = SWITCH ( TRUE (), [SLA Breach %] > 0.40, "#E5484D", [SLA Breach %] > 0.30, "#F0A020", "#2F6FED" )
