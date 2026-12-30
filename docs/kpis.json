@@ -1,0 +1,270 @@
+{
+ "kpi": {
+  "total": 5200,
+  "timed": 5079,
+  "avg_res": 30.07,
+  "median_res": 15.12,
+  "breach_pct": 31.54,
+  "reopen_pct": 6.67,
+  "csat": 3.89
+ },
+ "by_priority": [
+  {
+   "priority": "Critical",
+   "tickets": 386,
+   "avg": 4.066,
+   "breach": 0.373
+  },
+  {
+   "priority": "High",
+   "tickets": 909,
+   "avg": 8.184,
+   "breach": 0.351
+  },
+  {
+   "priority": "Medium",
+   "tickets": 2341,
+   "avg": 21.923,
+   "breach": 0.306
+  },
+  {
+   "priority": "Low",
+   "tickets": 1443,
+   "avg": 64.015,
+   "breach": 0.293
+  }
+ ],
+ "by_category": [
+  {
+   "category": "Email",
+   "tickets": 635,
+   "avg": 26.201,
+   "breach": 0.222
+  },
+  {
+   "category": "Hardware",
+   "tickets": 785,
+   "avg": 51.197,
+   "breach": 0.554
+  },
+  {
+   "category": "Network",
+   "tickets": 697,
+   "avg": 28.423,
+   "breach": 0.436
+  },
+  {
+   "category": "Password & Access",
+   "tickets": 1222,
+   "avg": 19.672,
+   "breach": 0.106
+  },
+  {
+   "category": "Security",
+   "tickets": 406,
+   "avg": 16.632,
+   "breach": 0.394
+  },
+  {
+   "category": "Software",
+   "tickets": 1279,
+   "avg": 34.187,
+   "breach": 0.328
+  },
+  {
+   "category": "Uncategorised",
+   "tickets": 55,
+   "avg": 28.157,
+   "breach": 0.236
+  }
+ ],
+ "weekend": [
+  {
+   "created_weekend": 0,
+   "tickets": 4720,
+   "avg": 28.31,
+   "breach": 0.302
+  },
+  {
+   "created_weekend": 1,
+   "tickets": 359,
+   "avg": 53.15,
+   "breach": 0.487
+  }
+ ],
+ "agents": [
+  {
+   "agent_name": "Aarav",
+   "tickets": 433,
+   "avg": 19.434,
+   "breach": 0.199
+  },
+  {
+   "agent_name": "Ananya",
+   "tickets": 433,
+   "avg": 29.121,
+   "breach": 0.309
+  },
+  {
+   "agent_name": "Arjun",
+   "tickets": 410,
+   "avg": 35.237,
+   "breach": 0.349
+  },
+  {
+   "agent_name": "Diya",
+   "tickets": 404,
+   "avg": 22.962,
+   "breach": 0.22
+  },
+  {
+   "agent_name": "Ishita",
+   "tickets": 423,
+   "avg": 28.905,
+   "breach": 0.303
+  },
+  {
+   "agent_name": "Kabir",
+   "tickets": 423,
+   "avg": 30.509,
+   "breach": 0.303
+  },
+  {
+   "agent_name": "Meera",
+   "tickets": 409,
+   "avg": 28.901,
+   "breach": 0.286
+  },
+  {
+   "agent_name": "Naina",
+   "tickets": 412,
+   "avg": 31.522,
+   "breach": 0.345
+  },
+  {
+   "agent_name": "Rohan",
+   "tickets": 435,
+   "avg": 31.827,
+   "breach": 0.297
+  },
+  {
+   "agent_name": "Sahil",
+   "tickets": 440,
+   "avg": 32.1,
+   "breach": 0.348
+  },
+  {
+   "agent_name": "Tara",
+   "tickets": 409,
+   "avg": 43.079,
+   "breach": 0.513
+  },
+  {
+   "agent_name": "Vikram",
+   "tickets": 448,
+   "avg": 27.742,
+   "breach": 0.319
+  }
+ ],
+ "reopen_by_cat": {
+  "Email": 0.0688,
+  "Hardware": 0.0696,
+  "Network": 0.0577,
+  "Password & Access": 0.0661,
+  "Security": 0.0749,
+  "Software": 0.0667,
+  "Uncategorised": 0.0727
+ },
+ "monthly": [
+  {
+   "m": 1,
+   "tickets": 421,
+   "breach": 0.317
+  },
+  {
+   "m": 2,
+   "tickets": 364,
+   "breach": 0.33
+  },
+  {
+   "m": 3,
+   "tickets": 371,
+   "breach": 0.328
+  },
+  {
+   "m": 4,
+   "tickets": 518,
+   "breach": 0.295
+  },
+  {
+   "m": 5,
+   "tickets": 407,
+   "breach": 0.295
+  },
+  {
+   "m": 6,
+   "tickets": 387,
+   "breach": 0.312
+  },
+  {
+   "m": 7,
+   "tickets": 449,
+   "breach": 0.345
+  },
+  {
+   "m": 8,
+   "tickets": 396,
+   "breach": 0.313
+  },
+  {
+   "m": 9,
+   "tickets": 535,
+   "breach": 0.313
+  },
+  {
+   "m": 10,
+   "tickets": 536,
+   "breach": 0.319
+  },
+  {
+   "m": 11,
+   "tickets": 382,
+   "breach": 0.332
+  },
+  {
+   "m": 12,
+   "tickets": 434,
+   "breach": 0.292
+  }
+ ],
+ "open_backlog": [
+  {
+   "priority": "Critical",
+   "n": 1,
+   "breached": 1.0
+  },
+  {
+   "priority": "High",
+   "n": 12,
+   "breached": 10.0
+  },
+  {
+   "priority": "Low",
+   "n": 16,
+   "breached": 6.0
+  },
+  {
+   "priority": "Medium",
+   "n": 19,
+   "breached": 10.0
+  }
+ ],
+ "csat_by_breach": {
+  "0.0": 3.93,
+  "1.0": 3.83
+ },
+ "csat_by_reopen": {
+  "0": 3.9,
+  "1": 3.79
+ }
+}
