@@ -1,0 +1,5 @@
+{ "name": "Helpdesk Light",
+  "dataColors": ["#2F6FED", "#E5484D", "#F0A020", "#2AA876", "#7A869A", "#8B5CF6"],
+  "background": "#FFFFFF", "foreground": "#1F2A44", "tableAccent": "#2F6FED",
+  "textClasses": { "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F2A44" },
+                   "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#7A869A" } } }
